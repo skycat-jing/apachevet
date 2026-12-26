@@ -1,0 +1,29 @@
+# httpd.conf example that follows the checklist
+ServerTokens Prod
+ServerSignature Off
+TraceEnable Off
+HostnameLookups Off
+ErrorLog /var/log/apache2/error.log
+ProxyRequests Off
+
+<Directory "/var/www/html">
+    Options -Indexes -Includes -ExecCGI +FollowSymLinks
+    AllowOverride None
+    Require all granted
+</Directory>
+
+<Files ".ht*">
+    Require all denied
+</Files>
+
+<Location "/server-status">
+    SetHandler server-status
+    Require local
+</Location>
+
+<VirtualHost *:443>
+    SSLEngine on
+    SSLProtocol -all +TLSv1.2 +TLSv1.3
+    SSLCipherSuite HIGH:!aNULL:!MD5:!3DES
+    SSLInsecureRenegotiation off
+</VirtualHost>

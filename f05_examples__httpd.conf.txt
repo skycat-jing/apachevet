@@ -1,0 +1,30 @@
+# httpd.conf example with the usual problems
+ServerTokens Full
+ServerSignature On
+TraceEnable On
+HostnameLookups On
+ErrorLog /dev/null
+ProxyRequests On
+
+<Directory "/var/www/html">
+    Options Indexes FollowSymLinks Includes ExecCGI
+    AllowOverride All
+    Require all granted
+</Directory>
+
+<Files ".ht*">
+    Require all granted
+</Files>
+
+<Location "/server-status">
+    SetHandler server-status
+    Require all granted
+</Location>
+
+<VirtualHost *:443>
+    SSLEngine on
+    SSLProtocol all -SSLv3
+    SSLCipherSuite ALL:!aNULL:RC4:3DES
+    SSLInsecureRenegotiation on
+    Header always set Access-Control-Allow-Origin "*"
+</VirtualHost>
